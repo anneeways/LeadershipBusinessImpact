@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Leadership Impact Calculator — Business Value Rechner</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1E2A5E;--navy2:#253070;
+  --lav:#7c6db5;--lav2:#ede9f8;
+  --em:#147048;--em2:#e8f5ee;
+  --ro:#c03040;--ro2:#fdeef0;
+  --am:#9a6400;--am2:#fef6e4;
+  --bg:#f4f4f1;--white:#fff;
+  --border:#e2e2de;--txt:#1a1a18;--txt2:#5c5c57;--txt3:#8a8a85;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--txt);font-size:13px;-webkit-font-smoothing:antialiased;}
+
+/* ── HEADER ── */
+.header{background:var(--navy);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;}
+.header-brand{display:flex;align-items:center;gap:10px;}
+.header-logo{width:30px;height:30px;background:linear-gradient(135deg,var(--lav),#9585c8);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;}
+.header-name{font-size:13px;font-weight:600;color:#d4dff4;}
+.header-sub{font-size:10px;color:#8fa3c8;}
+.header-total{text-align:right;}
+.header-total-v{font-size:22px;font-weight:700;color:#7ee8b0;letter-spacing:-.5px;line-height:1;}
+.header-total-l{font-size:9px;color:#8fa3c8;text-transform:uppercase;letter-spacing:.8px;margin-top:2px;}
+
+/* ── LAYOUT ── */
+.wrap{max-width:960px;margin:0 auto;padding:24px 20px;display:grid;grid-template-columns:1fr 280px;gap:20px;align-items:start;}
+
+/* ── CARDS ── */
+.card{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.card-stripe{height:3px;}
+.card-stripe.blue{background:var(--navy);}
+.card-stripe.red{background:var(--ro);}
+.card-stripe.teal{background:#166e82;}
+.card-head{padding:14px 18px 0;display:flex;align-items:center;justify-content:space-between;}
+.card-head-left{display:flex;align-items:center;gap:10px;}
+.card-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
+.card-num.blue{background:var(--navy);}
+.card-num.red{background:var(--ro);}
+.card-num.teal{background:#166e82;}
+.card-title{font-size:14px;font-weight:700;color:var(--navy);}
+.card-sub{font-size:11px;color:var(--txt3);}
+.card-saving{font-size:14px;font-weight:700;color:var(--em);background:var(--em2);padding:4px 10px;border-radius:20px;}
+.card-body{padding:14px 18px 18px;}
+
+/* ── FIELDS ── */
+.row{display:grid;gap:10px;margin-bottom:12px;}
+.row-2{grid-template-columns:1fr 1fr;}
+.row-3{grid-template-columns:1fr 1fr 1fr;}
+.fg label{display:block;font-size:11px;font-weight:500;color:var(--txt2);margin-bottom:4px;}
+.fg label .hint{font-weight:400;color:var(--txt3);}
+.inp-wrap{position:relative;}
+.inp-wrap input{width:100%;padding:8px 38px 8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:7px;font-family:inherit;font-size:13px;color:var(--txt);transition:border .15s;}
+.inp-wrap input:focus{outline:none;border-color:var(--lav);box-shadow:0 0 0 3px rgba(124,109,181,.08);}
+.inp-wrap .unit{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--txt3);pointer-events:none;}
+.inp-hint{font-size:10px;color:var(--txt3);margin-top:3px;}
+
+/* ── DIVIDER ── */
+.sdiv{height:1px;background:var(--border);margin:12px 0;}
+
+/* ── RESULT ROW ── */
+.res-row{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--em2);border:1px solid rgba(20,112,72,.15);border-radius:8px;margin-top:10px;}
+.res-row .lbl{font-size:12px;font-weight:500;color:var(--em);}
+.res-row .val{font-size:15px;font-weight:700;color:var(--em);}
+
+/* ── HOURS TABLE (Modul 5) ── */
+.hours-table{border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:12px;}
+.ht-head{display:grid;grid-template-columns:1fr 90px 90px 90px 90px;background:var(--bg);padding:7px 12px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--txt3);}
+.ht-row{display:grid;grid-template-columns:1fr 90px 90px 90px 90px;padding:10px 12px;border-top:1px solid var(--border);align-items:center;gap:4px;}
+.ht-label{font-size:12px;font-weight:600;color:var(--txt);}
+.ht-desc{font-size:10px;color:var(--txt3);}
+.ht-cell input{width:78px;padding:6px 8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px;text-align:right;color:var(--txt);}
+.ht-cell input:focus{outline:none;border-color:#166e82;}
+.ht-diff{font-size:13px;font-weight:700;color:var(--ro);text-align:right;}
+.ht-wert{font-size:13px;font-weight:700;color:var(--em);text-align:right;}
+.ht-foot{display:grid;grid-template-columns:1fr 90px 90px 90px 90px;padding:9px 12px;border-top:2px solid var(--border);background:var(--bg);font-weight:700;font-size:12px;}
+.ht-foot-val{text-align:right;}
+
+/* ── CSTRIP ── */
+.cstrip{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:10px 0;}
+.cs{flex:1;padding:8px 10px;text-align:center;}
+.cs:not(:last-child){border-right:1px solid var(--border);}
+.cs.neg{background:var(--ro2);}
+.cs.pos{background:var(--em2);}
+.cs.neu{background:var(--lav2);}
+.cs-v{font-size:16px;font-weight:700;line-height:1;}
+.cs-l{font-size:9px;color:var(--txt3);text-transform:uppercase;letter-spacing:.4px;margin-top:2px;}
+.cs-arr{display:flex;align-items:center;justify-content:center;padding:0 4px;font-size:14px;color:var(--txt3);}
+
+/* ── SOURCE NOTE ── */
+.source{font-size:10px;color:var(--txt3);font-style:italic;margin-top:6px;}
+
+/* ── RIGHT PANEL ── */
+.panel{position:sticky;top:20px;}
+.panel-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.panel-title{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--txt3);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.panel-roi{text-align:center;padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:14px;}
+.panel-roi-v{font-size:40px;font-weight:700;letter-spacing:-1.5px;color:var(--navy);line-height:1;}
+.panel-roi-v.pos{color:var(--em);}
+.panel-roi-l{font-size:9px;color:var(--txt3);text-transform:uppercase;margin-top:4px;}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);}
+.mrow:last-child{border:none;}
+.mrow-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-right:7px;}
+.mrow-name{font-size:11px;color:var(--txt2);flex:1;}
+.mrow-val{font-size:11px;font-weight:700;color:var(--em);}
+.total-row{display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid var(--border);margin-top:4px;}
+.total-label{font-size:13px;font-weight:700;}
+.total-val{font-size:14px;font-weight:700;color:var(--navy);}
+.amort-row{text-align:center;padding:10px;background:var(--bg);border-radius:8px;margin-top:10px;}
+.amort-v{font-size:18px;font-weight:700;color:var(--navy);}
+.amort-l{font-size:9px;color:var(--txt3);text-transform:uppercase;margin-top:2px;}
+
+/* Konservativ switch */
+.kons-wrap{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--am2);border:1px solid rgba(154,100,0,.15);border-radius:8px;margin-bottom:12px;}
+.kons-txt strong{display:block;font-size:12px;font-weight:600;color:var(--am);}
+.kons-txt span{font-size:10px;color:var(--am);opacity:.8;}
+.sw{width:34px;height:18px;background:var(--border);border-radius:9px;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0;}
+.sw::after{content:'';position:absolute;width:14px;height:14px;background:#fff;border-radius:50%;top:2px;left:2px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+.sw.on{background:var(--am);}.sw.on::after{left:18px;}
+
+/* Print btn */
+.print-btn{width:100%;padding:11px;background:var(--navy);color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s;}
+.print-btn:hover{background:var(--navy2);}
+
+@media(max-width:780px){.wrap{grid-template-columns:1fr;}.panel{position:static;}}
+@media print{.panel{display:none;}.wrap{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-brand">
+    <div class="header-logo">ROI</div>
+    <div><div class="header-name">Leadership Impact Calculator</div><div class="header-sub">Business Value Rechner · HR loves Finance</div></div>
+  </div>
+  <div class="header-total">
+    <div class="header-total-v" id="h-total">–</div>
+    <div class="header-total-l">Jährl. Kostenpotenzial</div>
+  </div>
+</header>
+
+<div style="background:rgba(30,42,94,.04);border-bottom:1px solid rgba(30,42,94,.1);padding:8px 32px;display:flex;align-items:center;gap:8px;">
+  <span style="font-size:11px;color:var(--txt3);">ℹ️ <strong style="color:var(--txt2);">Szenario-Rechnung</strong> auf Basis Ihrer Unternehmensannahmen — kein externer Benchmark. Geeignet als Gesprächs- und Entscheidungsgrundlage.</span>
+</div>
+
+<div class="wrap">
+<div><!-- LEFT -->
+
+<!-- ── UNTERNEHMEN ── -->
+<div class="card">
+  <div class="card-stripe blue"></div>
+  <div class="card-head">
+    <div class="card-head-left">
+      <div class="card-num blue">i</div>
+      <div><div class="card-title">Unternehmensdaten</div><div class="card-sub">Basis für alle Berechnungen</div></div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;padding:10px 18px 0;border-top:1px solid var(--border);margin-top:12px;">
+    <span style="font-size:11px;color:var(--txt2);font-weight:500;">Detailgrad:</span>
+    <button id="mode-btn-hl" onclick="setDetailMode('hl')"
+      style="padding:5px 14px;border-radius:6px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;">
+      Einfach
+    </button>
+    <button id="mode-btn-detail" onclick="setDetailMode('detail')"
+      style="padding:5px 14px;border-radius:6px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--txt2);">
+      MA &amp; FK getrennt
+    </button>
+    <span style="font-size:10px;color:var(--txt3);margin-left:4px;" id="mode-hint">Ø Gehalt für alle</span>
+  </div>
+  <div class="card-body">
+
+    <!-- HIGH LEVEL fields -->
+    <div id="fields-hl">
+      <div class="row row-2" style="margin-bottom:10px;">
+        <div class="fg">
+          <label>Mitarbeitende gesamt</label>
+          <div class="inp-wrap"><input type="number" id="ma" value="250" min="1" oninput="calc()"><span class="unit">MA</span></div>
+        </div>
+        <div class="fg">
+          <label>Ø Jahresgehalt <span class="hint">(inkl. NK)</span></label>
+          <div class="inp-wrap"><input type="number" id="geh" value="55000" step="1000" oninput="syncSatz();calc()"><span class="unit">€</span></div>
+          <div class="inp-hint">Inkl. ca. 21% AG-Anteil SV</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL fields -->
+    <div id="fields-detail" style="display:none;">
+      <div class="row row-2" style="margin-bottom:10px;">
+        <div class="fg">
+          <label>Mitarbeitende gesamt</label>
+          <div class="inp-wrap"><input type="number" id="ma-d" value="250" min="1" oninput="syncFromDetail();calc()"><span class="unit">MA</span></div>
+        </div>
+        <div class="fg">
+          <label>davon Führungskräfte</label>
+          <div class="inp-wrap"><input type="number" id="fk-anzahl" value="37" min="1" oninput="syncFromDetail();calc()"><span class="unit">FK</span></div>
+          <div class="inp-hint" id="fk-pct-hint">= 15% der Belegschaft</div>
+        </div>
+      </div>
+      <div class="row row-2">
+        <div class="fg">
+          <label>Ø Jahresgehalt Mitarbeitende <span class="hint">(inkl. NK)</span></label>
+          <div class="inp-wrap"><input type="number" id="geh-ma-d" value="55000" step="1000" oninput="syncFromDetail();calc()"><span class="unit">€</span></div>
+          <div class="inp-hint">Inkl. ca. 21% AG-Anteil SV</div>
+        </div>
+        <div class="fg">
+          <label>Ø Jahresgehalt Führungskräfte <span class="hint">(inkl. NK)</span></label>
+          <div class="inp-wrap"><input type="number" id="geh-fk-d" value="85000" step="1000" oninput="syncFromDetail();calc()"><span class="unit">€</span></div>
+          <div class="inp-hint">Inkl. ca. 21% AG-Anteil SV</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary table — adapts to mode -->
+    <!-- Simple mode: just one row -->
+    <div id="sum-simple" style="margin-top:14px;border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+      <div style="display:grid;grid-template-columns:1fr 100px 90px;background:var(--bg);padding:6px 12px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--txt3);">
+        <div>Mitarbeitende</div><div style="text-align:right;">Jahresgehalt</div><div style="text-align:right;">Stundensatz</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 100px 90px;padding:8px 12px;border-top:1px solid var(--border);align-items:center;">
+        <div style="font-size:12px;font-weight:600;color:var(--txt);" id="sum-simple-anzahl">250 MA</div>
+        <div style="text-align:right;font-size:12px;font-weight:600;color:var(--txt);" id="sum-simple-geh">55 T €</div>
+        <div style="text-align:right;font-size:13px;font-weight:700;color:var(--navy);" id="sum-simple-satz">31 €/Std.</div>
+      </div>
+    </div>
+    <!-- Detail mode: MA / FK / Mix -->
+    <div id="sum-detail" style="margin-top:14px;border:1px solid var(--border);border-radius:8px;overflow:hidden;display:none;">
+      <div style="display:grid;grid-template-columns:1fr 80px 100px 90px;background:var(--bg);padding:6px 12px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--txt3);">
+        <div>Gruppe</div><div style="text-align:right;">Anzahl</div><div style="text-align:right;">Jahresgehalt</div><div style="text-align:right;">Stundensatz</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 80px 100px 90px;padding:8px 12px;border-top:1px solid var(--border);align-items:center;">
+        <div style="font-size:12px;color:var(--txt2);">Mitarbeitende</div>
+        <div style="text-align:right;font-size:12px;font-weight:600;color:var(--txt);" id="sum-ma-anzahl">213</div>
+        <div style="text-align:right;font-size:12px;font-weight:600;color:var(--txt);" id="sum-ma-geh">55 T €</div>
+        <div style="text-align:right;font-size:13px;font-weight:700;color:var(--navy);" id="sum-ma-satz">31 €/Std.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 80px 100px 90px;padding:8px 12px;border-top:1px solid var(--border);align-items:center;">
+        <div style="font-size:12px;color:var(--txt2);">Führungskräfte</div>
+        <div style="text-align:right;font-size:12px;font-weight:600;color:var(--txt);" id="sum-fk-anzahl">37</div>
+        <div style="text-align:right;font-size:12px;font-weight:600;color:var(--txt);" id="sum-fk-geh">85 T €</div>
+        <div style="text-align:right;font-size:13px;font-weight:700;color:var(--navy);" id="sum-fk-satz">48 €/Std.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 80px 100px 90px;padding:8px 12px;border-top:2px solid var(--border);background:var(--bg);align-items:center;">
+        <div style="font-size:12px;font-weight:700;color:var(--txt);">Mischsatz</div>
+        <div style="text-align:right;font-size:12px;font-weight:700;color:var(--txt);" id="sum-ges-anzahl">250</div>
+        <div style="text-align:right;font-size:12px;font-weight:700;color:var(--txt);" id="sum-ges-geh">61 T €</div>
+        <div style="text-align:right;font-size:13px;font-weight:700;color:var(--lav);" id="sum-ges-satz">35 €/Std.</div>
+      </div>
+    </div>
+    <div style="font-size:10px;color:var(--txt3);margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span>Stundensatz = Jahresgehalt ÷ 1.760 Std. (220 Arbeitstage × 8 Std.) · Mischsatz = gewichtet</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── MODUL 1: FLUKTUATION ── -->
+<div class="card">
+  <div class="card-stripe blue"></div>
+  <div class="card-head">
+    <div class="card-head-left">
+      <div class="card-num blue">1</div>
+      <div><div class="card-title">Fluktuation</div><div class="card-sub">Kosten durch Abgänge & Neubesetzung</div></div>
+    </div>
+    <div class="card-saving" id="chip1">–</div>
+  </div>
+  <div class="card-body">
+
+    <!-- Input mode toggle -->
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+      <span style="font-size:11px;color:var(--txt2);font-weight:500;">Eingabe als:</span>
+      <button id="flukt-btn-pct" onclick="setFluktMode('pct')"
+        style="padding:5px 12px;border-radius:6px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;">
+        Quote %
+      </button>
+      <button id="flukt-btn-abs" onclick="setFluktMode('abs')"
+        style="padding:5px 12px;border-radius:6px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--txt2);">
+        Anzahl MA
+      </button>
+    </div>
+
+    <!-- IST card -->
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
+      <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--txt);">Fluktuationsrate IST</div>
+            <div style="font-size:10px;color:var(--txt3);">Aktuelle jährliche Abgangsquote</div>
+          </div>
+          <div style="font-size:14px;font-weight:700;color:var(--ro);" id="f-ist-disp">45 MA</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+          <div style="padding:10px 14px;border-right:1px solid var(--border);">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--txt3);margin-bottom:5px;" id="f-ist-label">Fluktuationsquote</div>
+            <div class="inp-wrap"><input type="number" id="f-abg-ist" value="18" min="0" oninput="fluktInputChanged('ist');calc()"><span class="unit" id="f-ist-unit">%</span></div>
+          </div>
+          <div style="padding:10px 14px;display:flex;align-items:center;">
+            <div style="font-size:12px;color:var(--txt3);" id="f-pct-ist">= 18% der Belegschaft</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZIEL card -->
+      <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--txt);">Fluktuationsrate ZIEL</div>
+            <div style="font-size:10px;color:var(--txt3);">Realistisches Ziel nach Programm</div>
+          </div>
+          <div style="font-size:14px;font-weight:700;color:var(--em);" id="f-ziel-disp">30 MA</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+          <div style="padding:10px 14px;border-right:1px solid var(--border);">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--txt3);margin-bottom:5px;" id="f-ziel-label">Fluktuationsquote</div>
+            <div class="inp-wrap"><input type="number" id="f-abg-ziel" value="12" min="0" oninput="fluktInputChanged('ziel');calc()"><span class="unit" id="f-ziel-unit">%</span></div>
+          </div>
+          <div style="padding:10px 14px;display:flex;align-items:center;">
+            <div style="font-size:12px;color:var(--txt3);" id="f-pct-ziel">= 12% der Belegschaft</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Differenz strip -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px;">
+      <div style="text-align:center;padding:9px;background:var(--ro2);border-radius:8px;border:1px solid rgba(192,48,64,.1);">
+        <div style="font-size:15px;font-weight:700;color:var(--ro);" id="cs-f-ist">45</div>
+        <div style="font-size:9px;color:var(--ro);text-transform:uppercase;margin-top:2px;">Abgänge heute</div>
+      </div>
+      <div style="text-align:center;padding:9px;background:var(--em2);border-radius:8px;border:1px solid rgba(20,112,72,.1);">
+        <div style="font-size:15px;font-weight:700;color:var(--em);" id="cs-f-ziel">30</div>
+        <div style="font-size:9px;color:var(--em);text-transform:uppercase;margin-top:2px;">Abgänge Ziel</div>
+      </div>
+      <div style="text-align:center;padding:9px;background:rgba(124,109,181,.08);border-radius:8px;border:1px solid rgba(124,109,181,.15);">
+        <div style="font-size:15px;font-weight:700;color:var(--lav);" id="cs-f-diff">15</div>
+        <div style="font-size:9px;color:var(--lav);text-transform:uppercase;margin-top:2px;">weniger/Jahr</div>
+      </div>
+    </div>
+
+    <!-- Kosten & FK-Anteil -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+      <div class="fg">
+        <label>Davon führungsbedingt</label>
+        <div class="inp-wrap"><input type="number" id="f-fkpct" value="50" min="0" max="100" oninput="calc()"><span class="unit">%</span></div>
+        <div class="inp-hint">Führung ist laut Gallup der wichtigste beeinflussbare Faktor</div>
+        <div style="display:flex;gap:4px;margin-top:4px;">
+          <button onclick="document.getElementById('f-fkpct').value=30;calc()"
+            style="padding:2px 7px;border-radius:5px;font-family:inherit;font-size:10px;cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--txt2);">30% konservativ</button>
+          <button onclick="document.getElementById('f-fkpct').value=50;calc()"
+            style="padding:2px 7px;border-radius:5px;font-family:inherit;font-size:10px;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;">50% Standard</button>
+        </div>
+      </div>
+    </div>
+    <!-- Slider -->
+    <div class="fg" style="margin-bottom:12px;">
+      <label>Kosten pro Abgang <span class="hint">— % des Jahresgehalts</span></label>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
+        <input type="range" id="f-factor-range" min="50" max="200" value="80" step="10"
+          style="flex:1;height:4px;background:var(--border);border-radius:2px;appearance:none;cursor:pointer;"
+          oninput="document.getElementById('f-factor-v').textContent=this.value+'%';document.getElementById('f-factor').value=this.value/100;calc()">
+        <span id="f-factor-v" style="font-size:16px;font-weight:700;color:var(--navy);min-width:48px;text-align:right;">80%</span>
+        <input type="hidden" id="f-factor" value="0.8">
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--txt3);">
+        <span>50% · einfache Stelle</span><span>100% · Fachkraft</span><span>150%+ · FK</span>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="res-row" style="margin-top:4px;"><span class="lbl">Einsparung/Jahr</span><span class="val" id="r1-total">–</span></div>
+    <div class="source" style="font-style:normal;border-top:1px solid var(--border);padding-top:8px;margin-top:8px;">
+      <span style="font-weight:600;color:var(--txt2);">Quellen:</span>
+      Gallup Engagement Index DE 2024 — ~50% Richtwert ·
+      Kienbaum (interne Schätzung) ·
+      AGA Fehlzeiten &amp; Fluktuation 2024 ·
+      BA Entgeltatlas 2024
+    </div>
+  </div>
+</div>
+
+<!-- ── MODUL 2: FEHLZEITEN ── -->
+<div class="card">
+  <div class="card-stripe red"></div>
+  <div class="card-head">
+    <div class="card-head-left">
+      <div class="card-num red">2</div>
+      <div><div class="card-title">Fehlzeiten & Krankenstand</div><div class="card-sub">Führungsbedingte Krankheitstage</div></div>
+    </div>
+    <div class="card-saving" id="chip2">–</div>
+  </div>
+  <div class="card-body">
+    <div class="row row-2">
+      <div class="fg">
+        <label>Krankenstandsquote <span class="hint">(IST)</span></label>
+        <div class="inp-wrap"><input type="number" id="fe-ist" value="8.4" step="0.1" min="0" oninput="calc()"><span class="unit">%</span></div>
+        <div class="inp-hint" id="fe-tage-ist">= 21 Fehltage/MA/Jahr</div>
+      </div>
+      <div class="fg">
+        <label>Krankenstandsquote <span class="hint">(Ziel)</span></label>
+        <div class="inp-wrap"><input type="number" id="fe-ziel" value="5.5" step="0.1" min="0" oninput="calc()"><span class="unit">%</span></div>
+        <div class="inp-hint" id="fe-tage-ziel">= 14 Fehltage/MA/Jahr</div>
+      </div>
+    </div>
+    <div class="cstrip">
+      <div class="cs neg"><div class="cs-v" id="cs-fe-ist" style="color:var(--ro);">–</div><div class="cs-l">Fehltage/Jahr ges.</div></div>
+      <div class="cs-arr">→</div>
+      <div class="cs pos"><div class="cs-v" id="cs-fe-ziel" style="color:var(--em);">–</div><div class="cs-l">Fehltage Ziel</div></div>
+      <div class="cs-arr">=</div>
+      <div class="cs neu"><div class="cs-v" id="cs-fe-diff" style="color:var(--lav);">–</div><div class="cs-l">Tage weniger</div></div>
+    </div>
+    <div class="row row-2">
+      <div class="fg">
+        <label>Führungsbedingt</label>
+        <div class="inp-wrap"><input type="number" id="fe-fkpct" value="40" min="0" max="100" oninput="calc()"><span class="unit">%</span></div>
+        <div class="inp-hint">IGA: 40–60% durch Führung beeinflussbar</div>
+      </div>
+      <div class="fg">
+        <label>Vertretungsaufschlag
+          <span style="position:relative;display:inline-flex;">
+            <span style="width:13px;height:13px;border-radius:50%;background:var(--border);color:var(--txt3);font-size:8px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:help;margin-left:3px;">?</span>
+          </span>
+        </label>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input type="range" id="fe-aufschlag" min="0" max="100" value="20" step="10"
+            style="flex:1;height:4px;background:var(--border);border-radius:2px;appearance:none;cursor:pointer;"
+            oninput="se('fe-aufschlag-v',this.value+'%');calc()">
+          <span id="fe-aufschlag-v" style="font-size:13px;font-weight:700;color:var(--navy);min-width:36px;">20%</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--txt3);margin-top:2px;">
+          <span>0% · nur Gehalt</span><span>50% · Zeitarbeit</span><span>100% · Vollvertretung</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auto-calculated cost per day -->
+    <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:10px 0;">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;">
+        <div style="padding:8px;border-right:1px solid var(--border);">
+          <div style="font-size:10px;color:var(--txt3);margin-bottom:2px;">Tagesgehalt (inkl. NK)</div>
+          <div style="font-size:13px;font-weight:700;color:var(--txt);" id="fe-tagesgeh">–</div>
+        </div>
+        <div style="padding:8px;border-right:1px solid var(--border);">
+          <div style="font-size:10px;color:var(--txt3);margin-bottom:2px;">+ Vertretungskosten</div>
+          <div style="font-size:13px;font-weight:700;color:var(--ro);" id="fe-vertretung">–</div>
+        </div>
+        <div style="padding:8px;background:rgba(30,42,94,.03);">
+          <div style="font-size:10px;color:var(--txt3);margin-bottom:2px;">= Kosten/Fehltag</div>
+          <div style="font-size:14px;font-weight:700;color:var(--navy);" id="fe-tag-display">–</div>
+        </div>
+      </div>
+    </div>
+    <input type="hidden" id="fe-tag" value="350">
+    <div class="res-row"><span class="lbl">Einsparung/Jahr</span><span class="val" id="r2">–</span></div>
+    <div style="padding:7px 12px;background:var(--em2);border:1px solid rgba(20,112,72,.15);border-radius:7px;margin-bottom:8px;font-size:11px;color:var(--em);">
+      ✓ <strong>Bewusst konservativ:</strong> Präsentismus (iga: ~27 verlorene Tage/MA/Jahr) ist hier nicht eingerechnet — macht das Modell belastbarer gegenüber dem Vorstand.
+    </div>
+    <div class="source" style="font-style:normal;border-top:1px solid var(--border);padding-top:8px;margin-top:8px;">
+      <span style="font-weight:600;color:var(--txt2);">Quellen:</span>
+      DAK Gesundheitsreport 2024 — Krankenstand DE 5,4% ·
+      AGA Fehlzeiten &amp; Fluktuation 2024 — Handel 8,4%, Industrie 5,0% ·
+      iga-Fakten 6 — Präsentismus ~27 Tage/MA (nicht eingerechnet) ·
+      AOK Fehlzeiten-Report 2024
+    </div>
+  </div>
+</div>
+
+<!-- ── MODUL 3: PRODUKTIVITÄT ── -->
+<div class="card">
+  <div class="card-stripe teal"></div>
+  <div class="card-head" style="cursor:pointer;" onclick="toggleM3()">
+    <div class="card-head-left">
+      <div class="card-num teal">3</div>
+      <div>
+        <div class="card-title">Produktivität & Zeit
+          <span style="font-size:10px;font-weight:400;color:var(--txt3);margin-left:6px;" id="m3-toggle-hint"></span>
+        </div>
+        <div class="card-sub">Zeitverluste durch Führungsverhalten</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="card-saving" id="chip3">–</div>
+      <span id="m3-arrow" style="font-size:14px;color:var(--txt3);transition:transform .2s;transform:rotate(180deg);">▼</span>
+    </div>
+  </div>
+  <div id="m3-body" style="display:block;">
+  <div class="card-body">
+
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--txt3);margin-bottom:10px;">Pro Zeile: Stunden/Woche · Mitarbeitende · Kosten vorher/nachher</div>
+
+    <!-- Stundensatz Toggle -->
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+      <span style="font-size:11px;color:var(--txt2);font-weight:500;">Stundensatz für Berechnung:</span>
+      <button id="satz-btn-ma" onclick="setSatzMode('ma')"
+        style="padding:5px 12px;border-radius:6px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;border:1px solid var(--navy);background:var(--navy);color:#fff;">
+        Ø MA <span id="satz-ma-val">31 €</span>
+      </button>
+      <button id="satz-btn-fk" onclick="setSatzMode('fk')"
+        style="padding:5px 12px;border-radius:6px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;border:1px solid var(--border);background:var(--bg);color:var(--txt2);">
+        Ø FK <span id="satz-fk-val">48 €</span>
+      </button>
+      <button id="satz-btn-mix" onclick="setSatzMode('mix')"
+        style="padding:5px 12px;border-radius:6px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;border:1px solid var(--border);background:var(--bg);color:var(--txt2);">
+        Misch <span id="satz-mix-val">38 €</span>
+      </button>
+      <span style="font-size:10px;color:var(--txt3);margin-left:4px;" id="satz-mode-hint">Ø Mitarbeitende — Kosten treffen primär das Team</span>
+    </div>
+
+    <!-- Kostentreiber-Karten -->
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
+
+      <!-- Meetings -->
+      <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--txt);">Ineffiziente Meetings</div>
+            <div style="font-size:10px;color:var(--txt3);">Keine Agenda, falsche TN, kein Ergebnis</div>
+          </div>
+          <div style="font-size:14px;font-weight:700;color:var(--em);" id="m1-wert">–</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--border);">
+          <div style="padding:10px 14px;border-right:1px solid var(--border);">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--txt3);margin-bottom:5px;">Std./Wo. vorher</div>
+            <div class="inp-wrap"><input type="number" id="m1-vor" value="3" min="0" max="40" step="1" oninput="calc()"></div>
+          </div>
+          <div style="padding:10px 14px;border-right:1px solid var(--border);">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--txt3);margin-bottom:5px;">Std./Wo. nachher</div>
+            <div class="inp-wrap"><input type="number" id="m1-nach" value="1" min="0" max="40" step="1" oninput="calc()"></div>
+          </div>
+          <div style="padding:10px 14px;">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--txt3);margin-bottom:5px;">Betroffene MA</div>
+            <div class="inp-wrap"><input type="number" id="m1-ma" value="140" min="1" oninput="calc()"><span class="unit">MA</span></div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;text-align:center;padding:8px 0;">
+          <div><div style="font-size:11px;font-weight:700;color:var(--ro);" id="m1-kost-vor">–</div><div style="font-size:9px;color:var(--txt3);">Kosten heute/Jahr</div></div>
+          <div style="display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--txt3);">→</div>
+          <div><div style="font-size:11px;font-weight:700;color:var(--em);" id="m1-kost-nach">–</div><div style="font-size:9px;color:var(--txt3);">Kosten Ziel/Jahr</div></div>
+        </div>
+      </div>
+
+      <!-- Ziele -->
+      <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--txt);">Unklare Ziele & Prioritäten</div>
+            <div style="font-size:10px;color:var(--txt3);">Nachfragen, doppelte Arbeit, Richtungswechsel</div>
+          </div>
+          <div style="font-size:14px;font-weight:700;color:var(--em);" id="m2-wert">–</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--border);">
+          <div style="padding:10px 14px;border-right:1px solid var(--border);">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--txt3);margin-bottom:5px;">Std./Wo. vorher</div>
+            <div class="inp-wrap"><input type="number" id="m2-vor" value="2" min="0" max="40" step="1" oninput="calc()"></div>
+          </div>
+          <div style="padding:10px 14px;border-right:1px solid var(--border);">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--txt3);margin-bottom:5px;">Std./Wo. nachher</div>
+            <div class="inp-wrap"><input type="number" id="m2-nach" value="1" min="0" max="40" step="1" oninput="calc()"></div>
+          </div>
+          <div style="padding:10px 14px;">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--txt3);margin-bottom:5px;">Betroffene MA</div>
+            <div class="inp-wrap"><input type="number" id="m2-ma" value="140" min="1" oninput="calc()"><span class="unit">MA</span></div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;text-align:center;padding:8px 0;">
+          <div><div style="font-size:11px;font-weight:700;color:var(--ro);" id="m2-kost-vor">–</div><div style="font-size:9px;color:var(--txt3);">Kosten heute/Jahr</div></div>
+          <div style="display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--txt3);">→</div>
+          <div><div style="font-size:11px;font-weight:700;color:var(--em);" id="m2-kost-nach">–</div><div style="font-size:9px;color:var(--txt3);">Kosten Ziel/Jahr</div></div>
+        </div>
+      </div>
+
+      <!-- Entscheidungen -->
+      <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--txt);">Verzögerte Entscheidungen</div>
+            <div style="font-size:10px;color:var(--txt3);">Wartezeiten, Eskalationen, Rückfragen nach oben</div>
+          </div>
+          <div style="font-size:14px;font-weight:700;color:var(--em);" id="m3-wert">–</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--border);">
+          <div style="padding:10px 14px;border-right:1px solid var(--border);">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--txt3);margin-bottom:5px;">Std./Wo. vorher</div>
+            <div class="inp-wrap"><input type="number" id="m3-vor" value="1" min="0" max="40" step="1" oninput="calc()"></div>
+          </div>
+          <div style="padding:10px 14px;border-right:1px solid var(--border);">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--txt3);margin-bottom:5px;">Std./Wo. nachher</div>
+            <div class="inp-wrap"><input type="number" id="m3-nach" value="1" min="0" max="40" step="1" oninput="calc()"></div>
+          </div>
+          <div style="padding:10px 14px;">
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--txt3);margin-bottom:5px;">Betroffene MA</div>
+            <div class="inp-wrap"><input type="number" id="m3-ma" value="140" min="1" oninput="calc()"><span class="unit">MA</span></div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;text-align:center;padding:8px 0;">
+          <div><div style="font-size:11px;font-weight:700;color:var(--ro);" id="m3-kost-vor">–</div><div style="font-size:9px;color:var(--txt3);">Kosten heute/Jahr</div></div>
+          <div style="display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--txt3);">→</div>
+          <div><div style="font-size:11px;font-weight:700;color:var(--em);" id="m3-kost-nach">–</div><div style="font-size:9px;color:var(--txt3);">Kosten Ziel/Jahr</div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Summenzeile -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">
+      <div style="text-align:center;padding:10px;background:var(--ro2);border-radius:8px;border:1px solid rgba(192,48,64,.1);">
+        <div style="font-size:16px;font-weight:700;color:var(--ro);" id="ht-sum-kost-vor">–</div>
+        <div style="font-size:9px;color:var(--ro);text-transform:uppercase;margin-top:2px;">Kosten heute/Jahr</div>
+      </div>
+      <div style="text-align:center;padding:10px;background:var(--em2);border-radius:8px;border:1px solid rgba(20,112,72,.1);">
+        <div style="font-size:16px;font-weight:700;color:var(--em);" id="ht-sum-kost-nach">–</div>
+        <div style="font-size:9px;color:var(--em);text-transform:uppercase;margin-top:2px;">Kosten Ziel/Jahr</div>
+      </div>
+      <div style="text-align:center;padding:10px;background:rgba(30,42,94,.04);border-radius:8px;border:1px solid rgba(30,42,94,.1);">
+        <div style="font-size:16px;font-weight:700;color:var(--navy);" id="ht-sum-wert">–</div>
+        <div style="font-size:9px;color:var(--navy);text-transform:uppercase;margin-top:2px;">Einsparung/Jahr</div>
+      </div>
+    </div>
+    <!-- hidden for compat -->
+    <span id="ht-sum-vor" style="display:none;"></span>
+    <span id="ht-sum-nach" style="display:none;"></span>
+
+    <div style="font-size:10px;color:var(--txt3);margin-bottom:8px;padding:6px 10px;background:var(--bg);border-radius:6px;">
+      Berechnung: Stunden/Wo. × 44 Wochen (220 Arbeitstage ÷ 5) × Mitarbeitende × gewählter Stundensatz
+    </div>
+    <div style="padding:8px 12px;background:rgba(124,109,181,.06);border:1px solid rgba(124,109,181,.2);border-radius:7px;margin-bottom:8px;font-size:11px;color:var(--lav);">
+      ℹ️ Die Werte basieren auf Ihrer eigenen Unternehmenskenntnis — das macht sie aussagekräftiger als jeder externe Benchmark. Kein Studienvergleich möglich, dafür 100% unternehmensspezifisch.
+    </div>
+    <div id="prod-overlap-warn" style="display:none;padding:8px 12px;background:var(--am2);border:1px solid rgba(154,100,0,.2);border-radius:7px;font-size:11px;color:var(--am);margin-bottom:10px;">
+      ⚠️ Alle drei Zeilen haben dieselbe MA-Anzahl — prüfen ob dieselben Personen mehrfach gezählt werden. Betroffene MA je Treiber ggf. anpassen.
+    </div>
+
+    <div class="res-row"><span class="lbl">Einsparung/Jahr</span><span class="val" id="r3">–</span></div>
+    <div class="source" style="font-style:normal;border-top:1px solid var(--border);padding-top:8px;margin-top:8px;">
+      <span style="font-weight:600;color:var(--txt2);">Hinweis:</span>
+      Kein externer Studienbenchmark — Werte basieren auf eigenen Unternehmenseinschätzungen.
+      Empfehlung: Zahlen gemeinsam mit Führungskräften erheben. ·
+    </div>
+  </div>
+  </div><!-- end m3-body -->
+</div>
+
+<!-- ── HINWEISE ── -->
+<div class="card" style="border-color:rgba(124,109,181,.2);">
+  <div class="card-stripe" style="background:var(--lav);"></div>
+  <div class="card-head">
+    <div class="card-head-left">
+      <div class="card-num" style="background:var(--lav);">i</div>
+      <div><div class="card-title">Einordnung & Methodik</div><div class="card-sub">Was dieser Business Case aussagt — und was nicht</div></div>
+    </div>
+  </div>
+  <div class="card-body">
+
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--txt3);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);">Charakter der berechneten Einsparungen</div>
+    <p style="font-size:12px;color:var(--txt2);line-height:1.7;margin-bottom:12px;">
+      Die berechneten Werte sind teilweise <strong>Opportunitätskosten</strong> — also Potenziale, die durch bessere Führung freigesetzt werden können. Sie lassen sich entweder als direkte Kosteneinsparung realisieren oder in produktive Kapazität umwandeln:
+    </p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+      <div style="padding:10px 12px;background:var(--em2);border:1px solid rgba(20,112,72,.15);border-radius:8px;">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--em);margin-bottom:4px;">Als Kosteneinsparung</div>
+        <div style="font-size:11px;color:var(--txt2);line-height:1.6;">Weniger Rekrutierungskosten, geringere Vertretungskosten, weniger externe Beratung </div>
+      </div>
+      <div style="padding:10px 12px;background:rgba(30,42,94,.04);border:1px solid rgba(30,42,94,.1);border-radius:8px;">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--navy);margin-bottom:4px;">Als FTE-Kapazität</div>
+        <div style="font-size:11px;color:var(--txt2);line-height:1.6;">Freigesetzte Stunden = <strong id="fte-equiv">–</strong> Vollzeit-Äquivalente, die für wertschöpfende Aufgaben genutzt oder reduziert werden können </div>
+      </div>
+    </div>
+
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--txt3);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);">Nicht monetarisierte Faktoren <span style="font-weight:400;font-style:italic;">(bewusst konservativ ausgeblendet)</span></div>
+    <p style="font-size:11px;color:var(--txt2);line-height:1.6;margin-bottom:8px;">Diese Faktoren sind real, aber schwer zu standardisieren. Ihre Nicht-Berücksichtigung macht diesen Business Case bewusst konservativ und belastbar.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:14px;">
+      <div style="font-size:11px;color:var(--txt2);padding:4px 8px;background:var(--bg);border-radius:5px;">+ Innovationsrate & psychologische Sicherheit</div>
+      <div style="font-size:11px;color:var(--txt2);padding:4px 8px;background:var(--bg);border-radius:5px;">+ Weiterbildungsrendite (Transfer-Multiplikator)</div>
+      <div style="font-size:11px;color:var(--txt2);padding:4px 8px;background:var(--bg);border-radius:5px;">+ Reputations- und Arbeitgebermarke</div>
+      <div style="font-size:11px;color:var(--txt2);padding:4px 8px;background:var(--bg);border-radius:5px;">+ System- und Tool-Adoption bei Rollouts</div>
+      <div style="font-size:11px;color:var(--txt2);padding:4px 8px;background:var(--bg);border-radius:5px;">+ Kulturentwicklung und Vertrauensklima</div>
+      <div style="font-size:11px;color:var(--txt2);padding:4px 8px;background:var(--bg);border-radius:5px;">+ Nachfolge- und Talentpipeline</div>
+      <div style="font-size:11px;color:var(--txt2);padding:4px 8px;background:var(--bg);border-radius:5px;">+ Führungskräfte führen das Geschäft statt im Geschäft zu stecken</div>
+    </div>
+
+    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--txt3);margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid var(--border);">Methodik</div>
+    <p style="font-size:11px;color:var(--txt2);line-height:1.7;">
+      Business Case nach ROI-Modell auf Basis unternehmensspezifischer Eingaben. Szenario-Rechnung — kein externer Benchmark. Quellen: Gallup Engagement Index DE 2024, AGA Fehlzeiten & Fluktuation 2024, DAK Gesundheitsreport 2024, IGA-Report 2024, Kienbaum Vergütungsstudie (interne Schätzung), BA Entgeltatlas 2024. ROI = (Einsparung – Investition) ÷ Investition.
+    </p>
+  </div>
+</div>
+
+</div><!-- end left -->
+
+<!-- ── RIGHT PANEL ── -->
+<div class="panel">
+  <div class="panel-card">
+    <div class="panel-title">Gesamtergebnis</div>
+    <div class="panel-roi">
+      <div class="panel-roi-v" id="p-roi">–</div>
+      <div class="panel-roi-l">Return on Investment</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+      <div class="mrow-dot" style="background:var(--navy);"></div><span class="mrow-name">Fluktuation</span><span class="mrow-val" id="p-m1">–</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+      <div class="mrow-dot" style="background:var(--ro);"></div><span class="mrow-name">Fehlzeiten</span><span class="mrow-val" id="p-m2">–</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+      <div class="mrow-dot" style="background:#166e82;"></div><span class="mrow-name">Produktivität</span><span class="mrow-val" id="p-m3">–</span>
+    </div>
+    <div class="total-row">
+      <span class="total-label">Gesamt/Jahr</span>
+      <span class="total-val" id="p-total">–</span>
+    </div>
+    <div class="amort-row">
+      <div class="amort-v" id="p-amort">–</div>
+      <div class="amort-l">bis zur Amortisation</div>
+      <div style="font-size:9px;color:var(--txt3);margin-top:3px;">Investition ÷ Jahreseinsparung × 12</div>
+    </div>
+  </div>
+
+    <div class="kons-wrap">
+    <div class="kons-txt"><strong>Konservativ –30%</strong><span>Empfohlen für den Vorstand</span></div>
+    <div class="sw" id="ksw" onclick="toggleK()"></div>
+  </div>
+
+  <div class="panel-card">
+    <div class="panel-title">Programmkosten</div>
+    <div class="fg" style="margin-bottom:10px;">
+      <label>Gesamtinvestition</label>
+      <div class="inp-wrap"><input type="number" id="invest" value="120000" step="5000" oninput="calc()"><span class="unit">€</span></div>
+    </div>
+    <div class="fg">
+      <label>Zeitaufwand TN <span class="hint">(Std./Mo.)</span></label>
+      <div class="inp-wrap"><input type="number" id="prog-std" value="8" min="0" oninput="calc()"><span class="unit">Std.</span></div>
+    </div>
+    <div class="fg" style="margin-top:10px;">
+      <label>Teilnehmer:innen</label>
+      <div class="inp-wrap"><input type="number" id="prog-tn" value="20" min="1" oninput="calc()"><span class="unit">TN</span></div>
+    </div>
+    <div style="margin-top:8px;padding:8px 10px;background:var(--bg);border-radius:7px;font-size:11px;color:var(--txt2);">
+      Gesamtinvest: <strong id="invest-total">–</strong>
+    </div>
+  </div>
+
+  <div class="panel-card" style="font-size:10px;color:var(--txt3);line-height:1.7;background:rgba(30,42,94,.02);border-color:rgba(30,42,94,.1);">
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--txt2);margin-bottom:6px;">Quellenlogik</div>
+    <span style="color:var(--em);font-weight:600;">Primärquellen:</span> Gallup, DAK, AGA, iga, BA<br>
+    <span style="color:var(--am);font-weight:600;">Interne Schätzung:</span> Kienbaum (kein freier Link)<br>
+    <span style="color:var(--ro);font-weight:600;">Ohne Benchmark:</span> Produktivitätsmodul<br>
+    <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);">
+      <a href="https://www.gallup.com/file/de/657716/Engagement-Index-Deutschland-Report-2024.pdf" target="_blank" style="color:var(--lav);text-decoration:none;display:block;margin-bottom:2px;">↗ Gallup DE 2024 (PDF)</a>
+      <a href="https://www.aga.de/presse/detail/aga-umfrage-fehlzeiten-und-fluktuation-in-den-unternehmen-steigen-an" target="_blank" style="color:var(--lav);text-decoration:none;display:block;margin-bottom:2px;">↗ AGA Fehlzeiten 2024</a>
+      <a href="https://www.dak.de/dak/unternehmen/reporte-forschung/gesundheitsreport-2024_66150" target="_blank" style="color:var(--lav);text-decoration:none;display:block;margin-bottom:2px;">↗ DAK Gesundheitsreport 2024</a>
+      <a href="https://www.iga-info.de/fileadmin/redakteur/Veroeffentlichungen/iga_Fakten/Dokumente/Publikationen/iga-Fakten_6_Praesentismus_2.pdf" target="_blank" style="color:var(--lav);text-decoration:none;display:block;margin-bottom:2px;">↗ iga-Fakten 6 Präsentismus</a>
+      <a href="https://web.arbeitsagentur.de/entgeltatlas/" target="_blank" style="color:var(--lav);text-decoration:none;display:block;">↗ BA Entgeltatlas 2024</a>
+    </div>
+  </div>
+  <div class="panel-card" style="border-color:rgba(124,109,181,.2);background:rgba(124,109,181,.02);">
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--lav);margin-bottom:10px;">ROI-Studien Leadership & Coaching</div>
+    <div style="font-size:11px;color:var(--txt2);line-height:1.6;margin-bottom:10px;">
+      Gut konzipierte Führungsprogramme erzielen laut Forschung typischerweise <strong style="color:var(--navy);">400–700% ROI</strong> — hier die belegbaren Quellen:
+    </div>
+
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--em);margin-bottom:6px;">Aktuelle Studien (2023–2024)</div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;">
+
+      <a href="https://tei.forrester.com/go/ddi/leadershipdevelopment/" target="_blank"
+         style="display:block;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:7px;text-decoration:none;transition:border .15s;"
+         onmouseover="this.style.borderColor='var(--lav)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div style="font-size:11px;font-weight:600;color:var(--navy);">DDI / Forrester TEI Study</div>
+          <span style="font-size:11px;font-weight:700;color:var(--em);flex-shrink:0;margin-left:8px;">424%</span>
+        </div>
+        <div style="font-size:10px;color:var(--txt3);">Forrester Consulting, 2024 · Unabhängige Methodik · 4 Unternehmen · 3 Jahre</div>
+        <div style="font-size:9px;color:var(--lav);margin-top:2px;">↗ tei.forrester.com/go/ddi/leadershipdevelopment</div>
+      </a>
+
+      <a href="https://www.cipd.org/globalassets/media/knowledge/knowledge-hub/evidence-reviews/2023-pdfs/2023-leadership-development-scientific-summary-8431.pdf" target="_blank"
+         style="display:block;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:7px;text-decoration:none;transition:border .15s;"
+         onmouseover="this.style.borderColor='var(--lav)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="font-size:11px;font-weight:600;color:var(--navy);">CIPD — Leadership Development Evidence Review</div>
+        <div style="font-size:10px;color:var(--txt3);">Barends et al., 2023 · Systematischer Review · Peer-reviewed · Kein einzelner ROI-Wert — belegt Wirksamkeit, Höhe hängt vom Programmdesign ab</div>
+        <div style="font-size:9px;color:var(--lav);margin-top:2px;">↗ CIPD PDF (frei zugänglich)</div>
+      </a>
+
+      <a href="https://www.mdpi.com/2076-328X/14/10/955" target="_blank"
+         style="display:block;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:7px;text-decoration:none;transition:border .15s;"
+         onmouseover="this.style.borderColor='var(--lav)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="font-size:11px;font-weight:600;color:var(--navy);">Geerts — ROI of Leadership Development</div>
+        <div style="font-size:10px;color:var(--txt3);">Behavioural Sciences (MDPI), 2024 · PubMed · Cambridge Judge Business School · Kein einzelner ROI-Wert — systematischer Review der Wirksamkeitsmessung</div>
+        <div style="font-size:9px;color:var(--lav);margin-top:2px;">↗ doi.org/10.3390/bs14100955</div>
+      </a>
+    </div>
+
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--txt3);margin-bottom:6px;">Klassische Studien (Executive Coaching)</div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">
+
+      <a href="https://researchportal.coachingfederation.org/Document/Pdf/190.pdf" target="_blank"
+         style="display:block;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:7px;text-decoration:none;transition:border .15s;"
+         onmouseover="this.style.borderColor='var(--lav)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div style="font-size:11px;font-weight:600;color:var(--navy);">ICF Global Coaching Client Study</div>
+          <span style="font-size:11px;font-weight:700;color:var(--em);flex-shrink:0;margin-left:8px;">700%</span>
+        </div>
+        <div style="font-size:10px;color:var(--txt3);">PwC, 2009 · Median-ROI auf Unternehmensebene · 1:1 Executive Coaching</div>
+        <div style="font-size:9px;color:var(--lav);margin-top:2px;">↗ ICF Research Portal PDF</div>
+      </a>
+
+      <a href="https://researchportal.coachingfederation.org/Document/Pdf/681.pdf" target="_blank"
+         style="display:block;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:7px;text-decoration:none;transition:border .15s;"
+         onmouseover="this.style.borderColor='var(--lav)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div style="font-size:11px;font-weight:600;color:var(--navy);">MetrixGlobal — Fortune 500</div>
+          <span style="font-size:11px;font-weight:700;color:var(--em);flex-shrink:0;margin-left:8px;">788%</span>
+        </div>
+        <div style="font-size:10px;color:var(--txt3);">Anderson, 2001 · 529% ohne Retention · ICF Research Portal</div>
+        <div style="font-size:9px;color:var(--lav);margin-top:2px;">↗ ICF Research Portal PDF</div>
+      </a>
+
+      <div style="padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:7px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div style="font-size:11px;font-weight:600;color:var(--navy);">Manchester Inc. — Fortune 1000</div>
+          <span style="font-size:11px;font-weight:700;color:var(--em);flex-shrink:0;margin-left:8px;">570%</span>
+        </div>
+        <div style="font-size:10px;color:var(--txt3);">McGovern et al., 2001 · The Manchester Review · kein freier Link</div>
+      </div>
+    </div>
+
+    <div style="padding:8px 10px;background:rgba(154,100,0,.05);border:1px solid rgba(154,100,0,.15);border-radius:7px;font-size:10px;color:var(--am);line-height:1.6;">
+      ⚠️ <strong>Wichtig:</strong> Alle klassischen ICF-Studien (ICF/PwC, MetrixGlobal, Manchester) beziehen sich auf <strong>1:1 Executive Coaching</strong> — nicht auf Gruppen-Führungsprogramme. ROI-Werte sind als Referenzrahmen zu verstehen, nicht als direkte Benchmark. Die einzige aktuelle Studie für Gruppen-Programme ist DDI/Forrester 2024 (424% ROI) — Auftragsstudie, aber transparente Forrester-Methodik.
+    </div>
+  </div>
+
+  <div class="panel-card" style="font-size:10px;color:var(--txt3);line-height:1.7;border-color:rgba(30,42,94,.1);">
+    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--txt2);margin-bottom:6px;">Quellenlogik</div>
+    <span style="color:var(--em);font-weight:600;">Primärquellen:</span> Gallup, DAK, AGA, iga, BA<br>
+    <span style="color:var(--am);font-weight:600;">Interne Schätzung:</span> Kienbaum (kein freier Link)<br>
+    <span style="color:var(--ro);font-weight:600;">Ohne Benchmark:</span> Produktivitätsmodul<br>
+    <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);">
+      <a href="https://www.gallup.com/file/de/657716/Engagement-Index-Deutschland-Report-2024.pdf" target="_blank" style="color:var(--lav);text-decoration:none;display:block;margin-bottom:2px;">↗ Gallup Engagement Index DE 2024</a>
+      <a href="https://www.aga.de/presse/detail/aga-umfrage-fehlzeiten-und-fluktuation-in-den-unternehmen-steigen-an" target="_blank" style="color:var(--lav);text-decoration:none;display:block;margin-bottom:2px;">↗ AGA Fehlzeiten & Fluktuation 2024</a>
+      <a href="https://www.dak.de/dak/unternehmen/reporte-forschung/gesundheitsreport-2024_66150" target="_blank" style="color:var(--lav);text-decoration:none;display:block;margin-bottom:2px;">↗ DAK Gesundheitsreport 2024</a>
+      <a href="https://www.iga-info.de/fileadmin/redakteur/Veroeffentlichungen/iga_Fakten/Dokumente/Publikationen/iga-Fakten_6_Praesentismus_2.pdf" target="_blank" style="color:var(--lav);text-decoration:none;display:block;margin-bottom:2px;">↗ iga-Fakten 6 — Präsentismus</a>
+      <a href="https://web.arbeitsagentur.de/entgeltatlas/" target="_blank" style="color:var(--lav);text-decoration:none;display:block;">↗ BA Entgeltatlas 2024</a>
+    </div>
+  </div>
+  <button class="print-btn" onclick="window.print()">🖨️ Drucken / Als PDF speichern</button>
+</div>
+
+</div><!-- end wrap -->
+
+<script>
+const g = id => parseFloat(document.getElementById(id)?.value) || 0;
+const se = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
+
+function fmtK(n) {
+  if (isNaN(n)) return '–';
+  const a = Math.abs(n);
+  if (a >= 1000000) return (n/1e6).toFixed(1).replace('.',',') + ' Mio. €';
+  if (a >= 1000) return Math.round(n/1000) + ' T €';
+  return Math.round(n) + ' €';
+}
+function fmtN(n, d=0) { return n.toFixed(d).replace('.',','); }
+
+let kons = false;
+function toggleK() {
+  kons = !kons;
+  const sw = document.getElementById('ksw');
+  kons ? sw.classList.add('on') : sw.classList.remove('on');
+  calc();
+}
+
+function syncFlukt(which) {
+  const ma = g('ma') || 1;
+  const abs = g('f-abg-' + which);
+  const pct = (abs / ma * 100).toFixed(1).replace('.',',');
+  se('f-pct-' + which, '= ' + pct + '% der Belegschaft');
+  se('cs-f-' + which, abs.toFixed(0));
+}
+
+let detailMode = 'hl';
+
+function setDetailMode(mode) {
+  detailMode = mode;
+  const isDetail = mode === 'detail';
+  document.getElementById('fields-hl').style.display     = isDetail ? 'none' : 'block';
+  document.getElementById('fields-detail').style.display = isDetail ? 'block' : 'none';
+  const btnHL  = document.getElementById('mode-btn-hl');
+  const btnDet = document.getElementById('mode-btn-detail');
+  btnHL.style.background  = !isDetail ? 'var(--navy)' : 'var(--bg)';
+  btnHL.style.color       = !isDetail ? '#fff' : 'var(--txt2)';
+  btnHL.style.border      = !isDetail ? '1px solid var(--navy)' : '1px solid var(--border)';
+  btnDet.style.background = isDetail  ? 'var(--navy)' : 'var(--bg)';
+  btnDet.style.color      = isDetail  ? '#fff' : 'var(--txt2)';
+  btnDet.style.border     = isDetail  ? '1px solid var(--navy)' : '1px solid var(--border)';
+  se('mode-hint', isDetail ? 'MA und FK mit separaten Gehältern' : 'Ø Gehalt für alle');
+  // Show correct summary table
+  const simple = document.getElementById('sum-simple');
+  const detail = document.getElementById('sum-detail');
+  if (simple) simple.style.display = isDetail ? 'none' : 'block';
+  if (detail) detail.style.display = isDetail ? 'block' : 'none';
+  if (isDetail) syncFromDetail();
+  calc();
+}
+
+function syncFromDetail() {
+  const maD   = parseFloat(document.getElementById('ma-d')?.value)     || 250;
+  const fkAnz = parseFloat(document.getElementById('fk-anzahl')?.value) || 37;
+  const gehMaD = parseFloat(document.getElementById('geh-ma-d')?.value) || 55000;
+  const gehFkD = parseFloat(document.getElementById('geh-fk-d')?.value) || 85000;
+  // Sync hidden master fields
+  const maEl  = document.getElementById('ma');  if (maEl)  maEl.value  = maD;
+  const gehEl = document.getElementById('geh'); if (gehEl) gehEl.value = gehMaD;
+  const gfkEl = document.getElementById('geh-fk'); if (gfkEl) gfkEl.value = gehFkD;
+  const pct = Math.round(fkAnz / maD * 100);
+  se('fk-pct-hint', '= ' + pct + '% der Belegschaft');
+}
+
+let fluktMode = 'pct'; // start with Quote %
+
+function setFluktMode(mode) {
+  const ma = parseFloat(document.getElementById('ma')?.value) || 250;
+  const prevMode = fluktMode;
+  fluktMode = mode;
+  const btnAbs = document.getElementById('flukt-btn-abs');
+  const btnPct = document.getElementById('flukt-btn-pct');
+  const isAbs = mode === 'abs';
+  btnAbs.style.background = isAbs ? 'var(--navy)' : 'var(--bg)';
+  btnAbs.style.color      = isAbs ? '#fff' : 'var(--txt2)';
+  btnAbs.style.border     = isAbs ? '1px solid var(--navy)' : '1px solid var(--border)';
+  btnPct.style.background = !isAbs ? 'var(--navy)' : 'var(--bg)';
+  btnPct.style.color      = !isAbs ? '#fff' : 'var(--txt2)';
+  btnPct.style.border     = !isAbs ? '1px solid var(--navy)' : '1px solid var(--border)';
+  // Convert existing values when switching mode
+  ['ist','ziel'].forEach(w => {
+    const inp  = document.getElementById('f-abg-' + w);
+    const lbl  = document.getElementById('f-' + w + '-label');
+    const unit = document.getElementById('f-' + w + '-unit');
+    if (inp) {
+      const val = parseFloat(inp.value) || 0;
+      if (prevMode === 'abs' && mode === 'pct') {
+        inp.value = Math.round(val / ma * 100);
+      } else if (prevMode === 'pct' && mode === 'abs') {
+        inp.value = Math.round(val / 100 * ma);
+      }
+    }
+    if (lbl)  lbl.textContent  = isAbs ? 'Abgänge/Jahr' : 'Fluktuationsquote';
+    if (unit) unit.textContent = isAbs ? 'MA' : '%';
+  });
+  calc();
+}
+
+function fluktInputChanged(which) {
+  const ma  = parseFloat(document.getElementById('ma')?.value) || 1;
+  const val = parseFloat(document.getElementById('f-abg-' + which)?.value) || 0;
+  if (fluktMode === 'abs') {
+    const pct = Math.round(val / ma * 100);
+    se('f-pct-' + which, '= ' + pct + ' % der Belegschaft');
+    se('f-' + which + '-disp', val + ' MA');
+  } else {
+    const abs = Math.round(val / 100 * ma);
+    se('f-pct-' + which, '= ' + abs + ' Abgänge/Jahr');
+    se('f-' + which + '-disp', Math.round(val) + '%');
+  }
+}
+
+function syncFlukt(which) { fluktInputChanged(which); }
+
+let satzMode = 'ma'; // 'ma', 'fk', 'mix'
+
+function setSatzMode(mode) {
+  satzMode = mode;
+  const btns = {
+    ma:  document.getElementById('satz-btn-ma'),
+    fk:  document.getElementById('satz-btn-fk'),
+    mix: document.getElementById('satz-btn-mix'),
+  };
+  const hints = {
+    ma:  'Ø Mitarbeitende — Kosten treffen primär das Team',
+    fk:  'Ø Führungskräfte — für FK-lastige Meetings & Entscheidungsrunden',
+    mix: 'Gewichteter Mischsatz (MA + FK ÷ 2)',
+  };
+  Object.keys(btns).forEach(k => {
+    if (btns[k]) {
+      btns[k].style.background = k === mode ? 'var(--navy)' : 'var(--bg)';
+      btns[k].style.color      = k === mode ? '#fff' : 'var(--txt2)';
+      btns[k].style.border     = k === mode ? '1px solid var(--navy)' : '1px solid var(--border)';
+    }
+  });
+  se('satz-mode-hint', hints[mode] || '');
+  calc();
+}
+
+let satzManual = false;
+let prodStdJahr = 1760;
+
+function setProdStd(val) {
+  prodStdJahr = val;
+  const btn1760 = document.getElementById('pst-btn-1760');
+  const btn1600 = document.getElementById('pst-btn-1600');
+  if (btn1760) { btn1760.style.background = val===1760?'var(--navy)':'var(--bg)'; btn1760.style.color=val===1760?'#fff':'var(--txt2)'; btn1760.style.border=val===1760?'1px solid var(--navy)':'1px solid var(--border)'; }
+  if (btn1600) { btn1600.style.background = val===1600?'var(--navy)':'var(--bg)'; btn1600.style.color=val===1600?'#fff':'var(--txt2)'; btn1600.style.border=val===1600?'1px solid var(--navy)':'1px solid var(--border)'; }
+  se('pst-hint', val===1760 ? 'Anwesenheitsstunden' : 'Produktivstunden netto (konservativ)');
+  se('prod-std-display', val.toLocaleString('de-DE'));
+  satzManual = false; // re-sync satz from new base
+  calc();
+}
+
+function syncSatz() {
+  if (!satzManual) {
+    const geh = parseFloat(document.getElementById('geh')?.value) || 55000;
+    const auto = Math.round(geh / prodStdJahr);
+    const satzEl = document.getElementById('satz');
+    if (satzEl) satzEl.value = auto;
+    se('satz-hint', '= Jahresgehalt ÷ ' + prodStdJahr + ' Std.');
+  }
+}
+
+// ── Modul 3 Toggle ───────────────────────────────────────────────────────────
+let m3open = true;
+function toggleM3() {
+  m3open = !m3open;
+  const body  = document.getElementById('m3-body');
+  const arrow = document.getElementById('m3-arrow');
+  const hint  = document.getElementById('m3-toggle-hint');
+  if (body)  body.style.display     = m3open ? 'block' : 'none';
+  if (arrow) arrow.style.transform  = m3open ? 'rotate(180deg)' : '';
+  if (hint)  hint.textContent       = m3open ? '' : 'optional — anklicken';
+  if (!m3open) { se('chip3','–'); se('p-m3','–'); }
+  calc();
+}
+
+function calcRow(id) {
+  const vor  = g(id + '-vor');
+  const nach = g(id + '-nach');
+  const diff = Math.max(0, vor - nach);
+  se(id + '-diff', fmtN(diff));
+}
+
+function calc() {
+  const ma    = g('ma');
+  const geh   = g('geh');
+  // Use actual FK salary from input, fall back to weighted mix not arbitrary *1.5
+  const gehFkRaw = g('geh-fk') || g('geh-fk-d') || Math.round(geh * 1.3);
+  const fkAnzahl = detailMode === 'detail' ? (g('fk-anzahl') || Math.round(ma * 0.15)) : Math.round(ma * 0.15);
+  const maAnzahl = Math.max(1, ma - fkAnzahl);
+  const satz  = g('satz') || Math.round(geh / prodStdJahr);
+  const kf  = kons ? 0.70 : 1.0;
+  const kf1 = kf;
+  const kf2 = kf;
+  const kf3 = kf;
+
+  // ── Update summary table ──────────────────────────────────────────────────
+  const satzMaSumm = Math.round(geh / prodStdJahr);
+  const satzFkSumm = Math.round(gehFkRaw / prodStdJahr);
+  // Weighted mix: (maAnzahl × MA-satz + fkAnzahl × FK-satz) / total
+  const gehMix  = Math.round((maAnzahl * geh + fkAnzahl * gehFkRaw) / ma);
+  const satzMix = Math.round((maAnzahl * satzMaSumm + fkAnzahl * satzFkSumm) / ma);
+  se('sum-simple-anzahl', ma.toLocaleString('de-DE') + ' MA');
+  se('sum-simple-geh',   Math.round(geh/1000) + ' T €');
+  se('sum-simple-satz',  satzMaSumm + ' €/Std.');
+  se('sum-ma-anzahl', maAnzahl.toLocaleString('de-DE'));
+  se('sum-fk-anzahl', fkAnzahl.toLocaleString('de-DE'));
+  se('sum-ges-anzahl', ma.toLocaleString('de-DE'));
+  se('sum-ma-geh',  Math.round(geh/1000) + ' T €');
+  se('sum-fk-geh',  Math.round(gehFkRaw/1000) + ' T €');
+  se('sum-ges-geh', Math.round(gehMix/1000) + ' T €');
+  se('sum-ma-satz',  satzMaSumm + ' €/Std.');
+  se('sum-fk-satz',  satzFkSumm + ' €/Std.');
+  se('sum-ges-satz', satzMix + ' €/Std.');
+
+
+
+  // ── M1: Fluktuation ──
+  const rawIst  = g('f-abg-ist');
+  const rawZiel = g('f-abg-ziel');
+  const fAbgIst  = fluktMode === 'pct' ? Math.round(rawIst  / 100 * (ma||1)) : rawIst;
+  const fAbgZiel = fluktMode === 'pct' ? Math.round(rawZiel / 100 * (ma||1)) : rawZiel;
+  const fFactor  = g('f-factor');
+  const fFkPct   = g('f-fkpct') / 100;
+  const gehFk    = gehFkRaw;
+  const fDiff    = Math.max(0, fAbgIst - fAbgZiel);
+  const fDiffFk  = fDiff * fFkPct;
+  const fDiffMa  = fDiff * (1 - fFkPct);
+  let s1 = (fDiffFk * fFactor * gehFk + fDiffMa * fFactor * geh) * kf1;
+
+  // Update display
+  const fIstPct  = Math.round(fAbgIst  / (ma||1) * 100);
+  const fZielPct = Math.round(fAbgZiel / (ma||1) * 100);
+  if (fluktMode === 'abs') {
+    se('f-pct-ist',  '= ' + fIstPct  + ' % der Belegschaft');
+    se('f-pct-ziel', '= ' + fZielPct + ' % der Belegschaft');
+    se('f-ist-disp',  fAbgIst  + ' MA');
+    se('f-ziel-disp', fAbgZiel + ' MA');
+  } else {
+    se('f-pct-ist',  '= ' + fAbgIst  + ' Abgänge/Jahr');
+    se('f-pct-ziel', '= ' + fAbgZiel + ' Abgänge/Jahr');
+    se('f-ist-disp',  rawIst  + '%');
+    se('f-ziel-disp', rawZiel + '%');
+  }
+  se('cs-f-ist',  fAbgIst);
+  se('cs-f-ziel', fAbgZiel);
+  se('cs-f-diff', Math.round(fDiff));
+  se('f-factor-euro-ma', fmtK(g('f-factor') * geh));
+  se('f-factor-euro-fk', fmtK(g('f-factor') * gehFk));
+  se('chip1', fmtK(s1));
+  // Clean breakdown display
+  const s1Fk = fDiffFk * fFactor * gehFk * kf1;
+  const s1Ma = fDiffMa * fFactor * geh * kf1;
+  se('r1-total', fmtK(s1));
+  se('r1-fk', fmtK(s1Fk));
+  se('r1-ma', fmtK(s1Ma));
+
+  // ── M2: Fehlzeiten ──
+  const feIst   = g('fe-ist') / 100;
+  const feZiel  = g('fe-ziel') / 100;
+  const feFkPct = g('fe-fkpct') / 100;
+  const feDiff  = Math.max(0, feIst - feZiel);
+  const feTageIst  = Math.round(feIst  * 220 * ma);
+  const feTageZiel = Math.round(feZiel * 220 * ma);
+
+  // Auto-calculate cost per day from Mischgehalt (already inkl. NK)
+  const tagesgehalt  = Math.round(gehMix / 220);   // Mischgehalt ÷ 220 Tage, NK bereits enthalten
+  const aufschlagPct = g('fe-aufschlag') / 100;
+  const vertretung   = Math.round(tagesgehalt * aufschlagPct);
+  const feTagAuto    = tagesgehalt + vertretung;
+  document.getElementById('fe-tag').value = feTagAuto;
+
+  // Update display
+  se('fe-tagesgeh',   tagesgehalt + ' €');
+  se('fe-vertretung', '+' + vertretung + ' €');
+  se('fe-tag-display', feTagAuto + ' €');
+
+  let s2 = feDiff * 220 * ma * feFkPct * feTagAuto * kf2;
+
+  se('fe-tage-ist',  '= ' + Math.round(feIst  * 220) + ' Fehltage/MA/Jahr');
+  se('fe-tage-ziel', '= ' + Math.round(feZiel * 220) + ' Fehltage/MA/Jahr');
+  se('cs-fe-ist',  feTageIst.toLocaleString('de-DE'));
+  se('cs-fe-ziel', feTageZiel.toLocaleString('de-DE'));
+  se('cs-fe-diff', Math.round(feDiff * 220 * ma).toLocaleString('de-DE'));
+  se('chip2', fmtK(s2));
+  se('r2', fmtK(s2) + '/Jahr');
+
+  // ── M3: Produktivität (pro Zeile eigene MA) ──────────────────────────────
+  if (!satzManual) {
+    const autoSatz = Math.round(geh / prodStdJahr);
+    const satzEl = document.getElementById('satz');
+    if (satzEl) satzEl.value = autoSatz;
+  }
+  const satzMa   = g('satz') || Math.round(geh / prodStdJahr);
+  const satzFk   = Math.round(gehFk / prodStdJahr);
+  // Weighted mix using actual MA/FK counts
+  const satzMixP = Math.round((maAnzahl * satzMa + fkAnzahl * satzFk) / ma);
+  const prodSatz = satzMode === 'fk' ? satzFk : satzMode === 'mix' ? satzMixP : satzMa;
+
+  // Update button labels with live €-values
+  se('satz-ma-val',  satzMa  + ' €');
+  se('satz-fk-val',  satzFk  + ' €');
+  se('satz-mix-val', satzMixP + ' €');
+  se('satz-prod-hint', Math.round(prodSatz) + ' €/Std.');
+
+  const rows = ['m1','m2','m3'];
+  let totVor = 0, totNach = 0, totKostVor = 0, totKostNach = 0, totWert = 0;
+  rows.forEach(id => {
+    const vor  = g(id + '-vor');
+    const nach = g(id + '-nach');
+    const ma_r = g(id + '-ma') || 1;
+    const diff = Math.max(0, vor - nach);
+    const kostVor  = vor  * 44 * ma_r * prodSatz;
+    const kostNach = nach * 44 * ma_r * prodSatz;
+    const wert     = diff * 44 * ma_r * prodSatz * kf3;
+    totVor     += vor;
+    totNach    += nach;
+    totKostVor  += kostVor;
+    totKostNach += kostNach;
+    totWert     += wert;
+    se(id + '-kost-vor',  fmtK(kostVor));
+    se(id + '-kost-nach', fmtK(kostNach));
+    se(id + '-wert',      fmtK(wert));
+  });
+  const s3 = m3open ? totWert : 0;
+
+  se('ht-sum-vor',       Math.round(totVor)  + ' Std.');
+  se('ht-sum-nach',      Math.round(totNach) + ' Std.');
+  se('ht-sum-kost-vor',  fmtK(totKostVor));
+  se('ht-sum-kost-nach', fmtK(totKostNach));
+  se('ht-sum-wert',      fmtK(s3));
+  se('chip3', fmtK(s3));
+  se('r3', fmtK(s3) + '/Jahr');
+  // Warn if all three rows have same MA (potential double-counting)
+  const m1ma = g('m1-ma'), m2ma = g('m2-ma'), m3ma = g('m3-ma');
+  const warnEl = document.getElementById('prod-overlap-warn');
+  if (warnEl) {
+    const allSame = m1ma === m2ma && m2ma === m3ma && m1ma > 0;
+    const totalMa = m1ma + m2ma + m3ma;
+    warnEl.style.display = (allSame && totalMa > ma * 1.5) ? 'block' : 'none';
+  }
+
+  // ── Invest ──
+  const progInvest  = g('invest');
+  const progStd     = g('prog-std');
+  const progTN      = g('prog-tn');
+  const zeitK       = progTN * progStd * 12 * (gehFkRaw / prodStdJahr);
+  const totalInvest = progInvest + zeitK;
+  se('invest-total', fmtK(totalInvest) + ' inkl. Zeitkosten');
+
+  // ── Totals ──
+  const total = s1 + s2 + s3;
+  const netto = total - totalInvest;
+  const roi   = totalInvest > 0 ? (netto / totalInvest * 100) : 0;
+  const amM   = total > 0 ? totalInvest / total * 12 : Infinity;
+  const amStr = amM < 1 ? Math.round(amM * 4.33) + ' Wochen'
+              : amM < 12 ? amM.toFixed(1).replace('.',',') + ' Monate'
+              : (amM/12).toFixed(1).replace('.',',') + ' Jahre';
+
+  se('h-total', fmtK(total));
+  se('p-m1', fmtK(s1));
+  se('p-m2', fmtK(s2));
+  se('p-m3', fmtK(s3));
+  se('p-total', fmtK(total));
+  se('p-amort', amStr);
+
+  // FTE-Äquivalent: freigesetzte Stunden ÷ Jahresstunden pro FTE
+  const fteEquiv = satz > 0 ? (total / satz / 1760).toFixed(1).replace('.',',') : '–';
+  se('fte-equiv', fteEquiv + ' FTE');
+
+  const roiEl = document.getElementById('p-roi');
+  if (roiEl) {
+    roiEl.textContent = roi.toFixed(0) + ' %';
+    roiEl.className = 'panel-roi-v ' + (roi >= 0 ? 'pos' : '');
+  }
+}
+
+// Init
+setFluktMode('pct');
+calc();
+</script>
+</body>
+</html>
